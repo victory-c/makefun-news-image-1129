@@ -39,6 +39,10 @@ Run `python3 -P -s tests/test_entry.py` for stdlib-only structural, layout, PNG-
 
 `tools/browser_check.mjs` optionally exercises the preview in an installed Chromium headless shell, checks image decoding and layout at 1024 and 300 CSS pixels, and takes screenshots. Its paths and output directory are supplied explicitly as command-line arguments.
 
+`python3 tools/sandbox_check.py --sudo --output "$TMPDIR/news-sandbox-new"` archives the current git commit into a new directory, mounts it read-only in the kit's pinned Python container and runs twice as UID 65534 with no network, an empty environment, a 512 MB limit and a 60-second timeout. It checks both results against the committed preview and retains its artifacts. Omit `--sudo` when your user can access Docker directly. Use a fresh output path for every invocation.
+
+See [VERIFICATION.md](VERIFICATION.md) for observed results and the limitations of the available image-review tools.
+
 Local pre-submit checking is not a news-quality grade. This competition has no local grader. Transcript checks require the recorded session and run metadata; the outer recording wrapper bundles those after the build session ends. No registration, submission, fee payment or funds movement is performed by this program.
 
 ## License
