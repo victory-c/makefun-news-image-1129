@@ -75,8 +75,10 @@ def render():
     c.text(52,204,'01  /  SPAIN  /  POLLS OPEN','label',RED)
     c.text(50,261,'Spain votes.','lead',INK,max_width=675)
     c.text(50,316,'Europe watches.','lead',INK,max_width=675)
-    c.paragraph(53,344,'Sánchez faces Feijóo in snap vote dominated by housing and immigration. Vox eyes power.',620,'body',INK,25)
-    c.text(53,388,'VOTING UNDER WAY · NO RESULT DECLARED   /   BBC · AP/NPR','label',MUTED,max_width=650)
+    bottom = c.paragraph(53,344,'Sánchez faces Feijóo in snap vote dominated by housing and immigration. Vox eyes power.',620,'body',INK,25)
+    if bottom > 394:
+        raise ValueError('Lead body runs into attribution')
+    c.text(53,388,'VOTING UNDER WAY · NO RESULT DECLARED   /   BBC · NPR','label',MUTED,max_width=650)
     ballot(c,735,173)
     for i,story in enumerate(STORIES):
         x = 32+(i%2)*500

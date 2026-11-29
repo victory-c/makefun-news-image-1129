@@ -75,11 +75,13 @@ class Canvas:
         width = self.measure(text,style)
         if max_width is not None and width > max_width:
             raise ValueError(f'Text overflows {max_width}: {text} ({width:.1f})')
-        origin = x
+        bounds = []
         glyphs = self.fonts[style]['glyphs']
         for char in text:
             g = glyphs[char]
             gx,gy = round(x*2+g['x']), round(y*2+g['y'])
+            if char != ' ':
+                bounds.append((gx/2, gy/2, (gx+g['w'])/2, (gy+g['h'])/2))
             for my in range(g['h']):
                 yy = gy+my
                 if not 0 <= yy < self.h:
@@ -93,7 +95,10 @@ class Canvas:
                             old = self.pixels[pos+channel]
                             self.pixels[pos+channel] = (old*(255-alpha)+color[channel]*alpha+127)//255
             x += g['advance']/2
-        self.boxes.append((origin,y-self.fonts[style]['size'],width,text))
+        if bounds:
+            box = (min(b[0] for b in bounds), min(b[1] for b in bounds),
+                   max(b[2] for b in bounds), max(b[3] for b in bounds))
+            self.boxes.append((*box,text))
         return width
 
     def paragraph(self, x, y, text, width, style='body', color=INK, leading=29):
