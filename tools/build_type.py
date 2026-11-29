@@ -15,11 +15,11 @@ FONTS = Path('/usr/share/fonts/truetype/dejavu')
 STYLES = {
     'display': ('DejaVuSerifCondensed-Bold.ttf', 60),
     'lead': ('DejaVuSerifCondensed-Bold.ttf', 49),
-    'headline': ('DejaVuSansCondensed-Bold.ttf', 28),
+    'headline': ('DejaVuSansCondensed-Bold.ttf', 32),
     'body': ('DejaVuSans.ttf', 21),
     'small': ('DejaVuSans.ttf', 15),
-    'label': ('DejaVuSans-Bold.ttf', 14),
-    'date': ('DejaVuSans-Bold.ttf', 20),
+    'label': ('DejaVuSans-Bold.ttf', 16),
+    'date': ('DejaVuSans-Bold.ttf', 30),
     'number': ('DejaVuSerifCondensed-Bold.ttf', 38),
 }
 

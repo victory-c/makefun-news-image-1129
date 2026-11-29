@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 # The judge uses python3 -P -s /bot/main.py, with an unrelated working directory.
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from raster import Canvas, PAPER, INK, RED, TEAL, GOLD, MUTED, RULE
 from illustrations import ballot, icon
@@ -23,7 +24,7 @@ STORIES = [
     },
     {
         'region': 'ISRAEL', 'kind': 'talks', 'source': 'AP / NPR',
-        'headline': ['Rivals meet for', 'unity-government talks'],
+        'headline': ['Unity talks follow', 'election deadlock'],
         'body': 'Netanyahu and Eisenkot discuss a coalition after an inconclusive election.',
     },
     {
@@ -33,7 +34,7 @@ STORIES = [
     },
     {
         'region': 'BELGIUM / TECHNOLOGY', 'kind': 'data', 'source': 'BBC',
-        'headline': ['Google pauses', 'AI data-centre works'],
+        'headline': ['Google pauses', 'AI centre in Belgium'],
         'body': 'Farciennes project halted amid a planning-permission dispute.',
     },
     {
@@ -47,10 +48,10 @@ STORIES = [
 def card(c, story, x, y, number):
     width = 460
     icon(c, story['kind'], x, y+16)
-    tx = x+103
-    c.text(tx,y+25,story['region'],'label',TEAL,max_width=357)
+    tx = x+94
+    c.text(tx,y+25,story['region'],'label',TEAL,max_width=366)
     for i,line in enumerate(story['headline']):
-        c.text(tx,y+62+i*33,line,'headline',INK,max_width=357)
+        c.text(tx,y+62+i*35,line,'headline',INK,max_width=366)
     bottom = c.paragraph(x,y+126,story['body'],width,'body',MUTED,27)
     if bottom > y+181:
         raise ValueError(f'Card {number} too tall: {bottom-y}')
@@ -63,13 +64,13 @@ def card(c, story, x, y, number):
 def render():
     c = Canvas()
     c.rect(30,24,964,5,INK)
-    c.text(32,53,'SUNDAY 29 NOVEMBER 2026','date',RED)
+    c.text(32,57,'SUNDAY 29 NOVEMBER 2026','date',RED)
     tag = 'GLOBAL EDITION  /  11:50 UTC'
     c.text(994-c.measure(tag,'label'),51,tag,'label',MUTED)
     c.text(30,115,'THE WORLD IN BRIEF','display',INK,max_width=964)
     c.rect(30,133,964,2,INK)
     c.text(32,156,'SEVEN STORIES. ONE DAY.','label',TEAL)
-    c.text(678,156,'POLITICS · CONFLICT · TECHNOLOGY','label',MUTED,max_width=316)
+    c.text(678,156,'POLITICS · WAR · TECHNOLOGY','label',MUTED,max_width=316)
     c.rect(30,174,964,224,(236,232,218))
     c.rect(30,174,6,224,RED)
     c.text(52,204,'01  /  SPAIN  /  POLLS OPEN','label',RED)
